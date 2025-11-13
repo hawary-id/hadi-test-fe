@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/shared/DataTable";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CompanyColumns } from "@/features/companies/components/CompanyColumns";
+import { EmployeeColumns } from "@/features/employees/components/EmployeeColumns";
 import { useEmployees } from "@/features/employees/hooks";
 import { Plus } from "lucide-react";
 import Link from "next/link";
@@ -33,7 +33,7 @@ export default function EmployeePage() {
         </Link>
       </Button>
       <DataTable
-        columns={CompanyColumns((field, dir) => {
+        columns={EmployeeColumns((field, dir) => {
           setOrderBy(field);
           setOrderDir(dir);
           setPage(1);

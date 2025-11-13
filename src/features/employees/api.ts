@@ -3,6 +3,7 @@ import {
   EmployeeAllResponse,
   EmployeeListResponse,
   EmployeePayload,
+  EmployeeResponse,
 } from "./types";
 
 export const employeeApi = {
@@ -22,8 +23,7 @@ export const employeeApi = {
 
   all: () => http.get<EmployeeAllResponse>(`/employees/all`, true),
 
-  detail: (id: string) =>
-    http.get<EmployeeListResponse>(`/employees/${id}`, true),
+  detail: (id: string) => http.get<EmployeeResponse>(`/employees/${id}`, true),
 
   create: (data: EmployeePayload) =>
     http.post<EmployeeListResponse, EmployeePayload>(`/employees`, data, true),

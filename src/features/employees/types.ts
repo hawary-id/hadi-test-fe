@@ -26,3 +26,8 @@ export interface EmployeeAllResponse {
 export interface EmployeePayload {
   name: string;
 }
+
+export interface EmployeeResponse {
+  success: boolean;
+  data: Employee;
+}
