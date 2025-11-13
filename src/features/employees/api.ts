@@ -29,7 +29,7 @@ export const employeeApi = {
     http.post<EmployeeListResponse, EmployeePayload>(`/employees`, data, true),
 
   update: (id: string, data: EmployeePayload) =>
-    http.put<EmployeeListResponse, EmployeePayload>(
+    http.patch<EmployeeListResponse, EmployeePayload>(
       `/employees/${id}`,
       data,
       true

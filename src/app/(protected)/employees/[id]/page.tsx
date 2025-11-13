@@ -22,7 +22,10 @@ import { Input } from "@/components/ui/input";
 import { useUpdateCompany } from "@/features/companies/hooks";
 
 import { createCompanySchema } from "@/features/companies/schema";
-import { useGetEmployeeById } from "@/features/employees/hooks";
+import {
+  useGetEmployeeById,
+  useUpdateEmployee,
+} from "@/features/employees/hooks";
 import { createEmployeeSchema } from "@/features/employees/schema";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,7 +54,7 @@ export default function EditCompanyPage() {
     }
   }, [data, form]);
 
-  const mutation = useUpdateCompany(id);
+  const mutation = useUpdateEmployee(id);
   function onSubmit(values: z.infer<typeof createEmployeeSchema>) {
     mutation.mutate(values);
   }
