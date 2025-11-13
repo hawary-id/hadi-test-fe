@@ -47,7 +47,7 @@ export function useLogin() {
       setToken(token);
       Cookies.set("token", token, { path: "/" });
 
-      toast.success("Sign in successfully");
+      toast.success("Berhasil login");
       router.push("/dashboard");
     },
 

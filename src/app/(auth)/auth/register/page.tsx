@@ -410,17 +410,16 @@ export default function RegisterPage() {
 
             <GoogleCaptcha onChange={(token) => setCaptchaToken(token)} />
           </CardContent>
-          <CardFooter className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <CardFooter className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
+            <Button variant="outline" className="w-full" asChild>
+              <Link href="/auth/login">Login</Link>
+            </Button>
             <Button
               type="submit"
               className="w-full"
               disabled={registrationMutation.isPending || !captchaToken}
             >
               {registrationMutation.isPending ? "Submitting..." : "Register"}
-            </Button>
-
-            <Button variant="outline" className="w-full" asChild>
-              <Link href="/auth/login">Login</Link>
             </Button>
           </CardFooter>
         </Card>

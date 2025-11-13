@@ -1,9 +1,9 @@
 import { http } from "@/lib/http";
 import {
-  Company,
   CompanyAllResponse,
   CompanyListResponse,
   CompanyPayload,
+  CompanyResponse,
 } from "./types";
 
 export const companyApi = {
@@ -23,14 +23,13 @@ export const companyApi = {
 
   all: () => http.get<CompanyAllResponse>(`/companies/all`, true),
 
-  detail: (id: string) =>
-    http.get<CompanyListResponse>(`/companies/${id}`, true),
+  detail: (id: string) => http.get<CompanyResponse>(`/companies/${id}`, true),
 
   create: (data: CompanyPayload) =>
     http.post<CompanyListResponse, CompanyPayload>(`/companies`, data, true),
 
   update: (id: string, data: CompanyPayload) =>
-    http.put<CompanyListResponse, CompanyPayload>(
+    http.patch<CompanyListResponse, CompanyPayload>(
       `/companies/${id}`,
       data,
       true

@@ -23,6 +23,11 @@ export interface CompanyAllResponse {
   data: Company[];
 }
 
+export interface CompanyResponse {
+  success: boolean;
+  data: Company;
+}
+
 export interface CompanyPayload {
   name: string;
 }
